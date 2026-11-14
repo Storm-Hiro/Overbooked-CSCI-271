@@ -1,0 +1,27 @@
+//Main The Main Menu
+//Creator: Blake Bonnick
+
+#include <iostream>
+#include <string>
+#include <vector>
+// space just incase to add more includes later
+
+using namespace std;
+
+static void printMenu() {
+     cout << "\nBook Catalog (Overbooked)\n"
+         << "1. Add a book\n"
+         << "2. View all books\n"
+         << "3. Search for a book\n"
+         << "4. Delete a book\n"
+         << "5. Save\n"
+         << "6. Save and exit\n"
+         << "Choose an option (1-6): ";
+}
+
+
+
+
+int main() {
+    return 0;
+}
