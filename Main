@@ -22,80 +22,73 @@ static void printMenu() {
          << "Choose an option (1-6): ";
 }
 
-// Shows the menu and keeps asking until the user types a whole number,
-// so letters or symbols can never crash the menu or cause an endless loop.
-static int getMenuChoice() {
-    int choice;
+int getMenuChoice() {
+    int choice;                                            // the number the user types
  
-    while (true) {
-        printMenu();
+    do {                                                   // do...while: the menu always shows at least once
+        printMenu();                                        // show the menu every pass
+        cout << "Choose an option (1-7): ";                // prompt the user
+        cin >> choice;                                     // try to read a number
  
-        // cin >> choice is true only if a number was read successfully
-        if (cin >> choice) {
-            // Throw away the leftover Enter key. Without this, the getline()
-            // calls in addBook would read an empty line instead of the title.
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            return choice;
+        if (cin.eof()) {                                   // input was closed (Ctrl+D on Mac/Linux, Ctrl+Z on Windows)
+            return 7;                                      // nothing more to read, so save and exit
         }
  
-        // If input has been closed (Ctrl+D on Mac/Linux, Ctrl+Z on Windows),
-        // there is nothing more to read. Return 6 so the program saves and exits.
-        if (cin.eof()) return 6;
+        if (cin.fail()) {                                  // the user typed letters or symbols, not a number
+            cin.clear();                                   // reset cin's error state
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');  // throw away the bad text
+            choice = 0;                                    // 0 is not a valid option, so the loop repeats
+        } else {                                           // a number was read
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');  // throw away the leftover Enter key
+        }                                                  // (otherwise getline in addBook reads an empty title)
  
-        // Otherwise the user typed something that isn't a number:
-        cin.clear();                                          // reset cin's error state
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');  // discard the bad text
-        cout << "Invalid input. Please enter a number.\n";
-    }
+        if (choice < 1 || choice > 7) {                    // not one of the menu options
+            cout << "Invalid choice, try again." << endl;  // tell the user and loop again
+        }
+ 
+    } while (choice < 1 || choice > 7);                    // repeat until the choice is 1 to 7
+ 
+    return choice;                                         // a valid choice, safe to use
 }
-
-
-int main() {
-    // The one list of books shared by every function
-    vector<Book> books;
  
-    // Load saved books at startup. loadBooks returns true if books.txt exists,
-    // false on the first run.
-    if (loadBooks(books)) {
+int main() {
+    vector<Book> books;                                    // the one list of books every function shares
+    int choice;                                            // the menu option the user picked
+ 
+    if (loadBooks(books)) {                                // true if books.txt was found
         cout << "Loaded " << books.size() << " book(s) from " << DATA_FILE << ".\n";
-    } else {
+    } else {                                               // false on the very first run
         cout << "No saved catalog found. Starting with an empty catalog.\n";
     }
  
-    // Keep showing the menu until the user picks option 6
-    bool running = true;
-    while (running) {
+    do {                                                   // keep showing the menu until the user picks 7
+        choice = getMenuChoice();                          // always a number from 1 to 7
  
-        // Run the function that matches the user's choice
-        switch (getMenuChoice()) {
-            case 1:
-                addBook(books);         // Nazir's function
-                break;
-            case 2:
-                displayBooks(books);    // Nazir's function
-                break;
-            case 3:
-                searchBooks(books);     // Shakur's function
-                break;
-            case 4:
-                deleteBook(books);      // Shakur's function
-                break;
-            case 5:
-                // Save without leaving. saveBooks returns false if it failed.
-                if (saveBooks(books)) cout << "Catalog saved.\n";
-                else cout << "Error: could not save the catalog.\n";
-                break;
-            case 6:
-                // Save one last time, then end the loop
-                if (saveBooks(books)) cout << "Catalog saved. Goodbye!\n";
-                else cout << "Warning: could not save the catalog. Goodbye!\n";
-                running = false;
-                break;
-            default:
-                // A number, but not 1-6 (for example 0 or 99)
-                cout << "Please choose a number from 1 to 6.\n";
+        if (choice == 1) {                                 // Add a book
+            addBook(books);                                // Nazir's function
+        } else if (choice == 2) {                          // View all books
+            displayBooks(books);                           // Nazir's function
+        } else if (choice == 3) {                          // Search for a book
+            searchBooks(books);                            // Shakur's function
+        } else if (choice == 4) {                          // Sort the books
+            sortBooks(books);                              // Shakur's function
+        } else if (choice == 5) {                          // Delete a book
+            deleteBook(books);                             // Assetou's function
+        } else if (choice == 6) {                          // Save without leaving
+            if (saveBooks(books)) {                        // saveBooks returns true if it worked
+                cout << "Catalog saved.\n";
+            } else {                                       // false means the file could not be written
+                cout << "Error: could not save the catalog.\n";
+            }
+        } else {                                           // the only choice left is 7: save and exit
+            if (saveBooks(books)) {                        // save one last time
+                cout << "Catalog saved. Goodbye!\n";
+            } else {
+                cout << "Warning: could not save the catalog. Goodbye!\n";
+            }
         }
-    }
  
-    return 0;   // 0 tells the operating system the program ended normally
+    } while (choice != 7);                                 // choice 7 ends the loop
+ 
+    return 0;                                              // program finished successfully
 }
