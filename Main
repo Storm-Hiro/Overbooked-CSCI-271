@@ -10,16 +10,16 @@
 
 using namespace std;
 
-// This only prints. Keeping it in its own function keeping it short
 static void printMenu() {
      cout << "\nBook Catalog (Overbooked)\n"
          << "1. Add a book\n"
          << "2. View all books\n"
          << "3. Search for a book\n"
-         << "4. Delete a book\n"
-         << "5. Save\n"
-         << "6. Save and exit\n"
-         << "Choose an option (1-6): ";
+         << "4. Sort the books\n"
+         << "5. Delete a book\n"
+         << "6. Save\n"
+         << "7. Save and exit\n"
+         << "Choose an option (1-7): ";
 }
 
 int getMenuChoice() {
@@ -53,42 +53,52 @@ int getMenuChoice() {
  
 int main() {
     vector<Book> books;                                    // the one list of books every function shares
-    int choice;                                            // the menu option the user picked
+    int choice;                                            
  
-    if (loadBooks(books)) {                                // true if books.txt was found
-        cout << "Loaded " << books.size() << " book(s) from " << DATA_FILE << ".\n";
-    } else {                                               // false on the very first run
-        cout << "No saved catalog found. Starting with an empty catalog.\n";
+   if (loadBooks(books)) {
+        cout << "Loaded " << books.size() << " books from " << DATA_FILE << endl;
     }
- 
-    do {                                                   // keep showing the menu until the user picks 7
-        choice = getMenuChoice();                          // always a number from 1 to 7
- 
-        if (choice == 1) {                                 // Add a book
-            addBook(books);                                // Nazir's function
-        } else if (choice == 2) {                          // View all books
-            displayBooks(books);                           // Nazir's function
-        } else if (choice == 3) {                          // Search for a book
-            searchBooks(books);                            // Shakur's function
-        } else if (choice == 4) {                          // Sort the books
-            sortBooks(books);                              // Shakur's function
-        } else if (choice == 5) {                          // Delete a book
-            deleteBook(books);                             // Assetou's function
-        } else if (choice == 6) {                          // Save without leaving
-            if (saveBooks(books)) {                        // saveBooks returns true if it worked
-                cout << "Catalog saved.\n";
-            } else {                                       // false means the file could not be written
-                cout << "Error: could not save the catalog.\n";
+    else {
+        cout << "No saved books found. Starting a new catalog.\n";
+    }
+
+    // keep showing the menu
+    do {
+        choice = getMenuChoice();
+
+        if (choice == 1) {
+            addBook(books);
+        }
+        else if (choice == 2) {
+            displayBooks(books);
+        }
+        else if (choice == 3) {
+            searchBooks(books);
+        }
+        else if (choice == 4) {
+            sortBooks(books);
+        }
+        else if (choice == 5) {
+            deleteBook(books);
+        }
+        else if (choice == 6) {
+            if (saveBooks(books)) {
+                cout << "Books saved!\n";
             }
-        } else {                                           // the only choice left is 7: save and exit
-            if (saveBooks(books)) {                        // save one last time
-                cout << "Catalog saved. Goodbye!\n";
-            } else {
-                cout << "Warning: could not save the catalog. Goodbye!\n";
+            else {
+                cout << "Could not save books.\n";
             }
         }
- 
-    } while (choice != 7);                                 // choice 7 ends the loop
- 
-    return 0;                                              // program finished successfully
+        else if (choice == 7) {
+            if (saveBooks(books)) {
+                cout << "Books saved. Goodbye!\n";
+            }
+            else {
+                cout << "Could not save books.\n";
+            }
+        }
+
+    } while (choice != 7);
+
+    return 0;
 }
