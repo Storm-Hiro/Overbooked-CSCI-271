@@ -1,4 +1,4 @@
-// book.h - Shared declarations for the Book Catalog (Team PageTurners)
+// book.h - Shared declarations for the Book Catalog (Team Overbooked)
 // Owner: Blake Bonnick. Do NOT change signatures without telling the team.
 #ifndef BOOK_H
 #define BOOK_H
@@ -12,7 +12,7 @@ struct Book {
     std::string genre;
 };
 
-//Nazir Hossain: books.cpp 
+//Nazir Hossain: add-display-books.cpp
 void addBook(std::vector<Book>& books);
 void displayBooks(const std::vector<Book>& books);
 
@@ -20,7 +20,7 @@ void displayBooks(const std::vector<Book>& books);
 void searchBooks(const std::vector<Book>& books);
 void sortBooks(std::vector<Book>& books);
 
-//Assetou Sacko: file_io.cpp
+//Assetou Sacko: save-load.cpp
 //File format: 3 lines per book (title, author, genre), see file_io.cpp
 extern const std::string DATA_FILE;   // "books.txt"
 void deleteBook(std::vector<Book>& books);
