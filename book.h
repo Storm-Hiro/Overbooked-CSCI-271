@@ -21,7 +21,7 @@ void searchBooks(const std::vector<Book>& books);
 void sortBooks(std::vector<Book>& books);
 
 //Assetou Sacko: save-load.cpp
-//File format: 3 lines per book (title, author, genre), see file_io.cpp
+//File format: 3 lines per book (title, author, genre), see save-load.cpp
 extern const std::string DATA_FILE;   // "books.txt"
 void deleteBook(std::vector<Book>& books);
 bool saveBooks(const std::vector<Book>& books);  // returns true on success
