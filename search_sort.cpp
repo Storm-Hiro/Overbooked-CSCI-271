@@ -61,6 +61,7 @@ void sortBooks(vector<Book>& books) {
     if (books.size() < 2) {                                
         cout << "Need at least 2 books to sort." << endl;
         return;
+        
     }
 
     int field;                                             
@@ -106,3 +107,4 @@ void sortBooks(vector<Book>& books) {
     else cout << "Books sorted by genre." << endl;
 
     displayBooks(books);                                   
+}
